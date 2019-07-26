@@ -11,7 +11,7 @@
   "enzyme": "^3.10.0",
   "@types/enzyme": "^3.10.3",
   "enzyme-adapter-react-16": "^1.14.0",
-  // css
+  // css需要
   "identity-obj-proxy": "^3.0.0",
   // 转换ts
   "ts-jest": "^24.0.2",
@@ -21,6 +21,6 @@
   "@babel/core": "7.0.0",
   "@babel/preset-env": "7.1.0",
   "@babel/preset-react": "^7.0.0",
-  "@babel/preset-typescript": "^7.1.0"  
+  "@babel/preset-typescript": "^7.1.0" 
 }
 ```
