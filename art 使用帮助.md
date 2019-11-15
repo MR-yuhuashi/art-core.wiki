@@ -232,7 +232,6 @@ scaffoldType: react
 $ art serve -m='home demo'
 ```
 
-
 ### 5. 编译模块
 ```
 $ art build -m="home"
@@ -245,7 +244,6 @@ moduleName:  home
 ? Please confirm above modules you could like? Y
 ```
 
-- 
 - 这里选择的是编译成测试环境模块（可以在选择编译类型的时候切换成生产环境的模块），可以看到目录结构发生变化，根目录下生成了debug及public文件夹。二公共模块就分离到对应的文件夹下，编译项目的时候需要这些公共模块，结构如下：
 ```
 .
@@ -335,19 +333,19 @@ module.exports = artConfig;
 ## 二、自动生成interface及mock api
 ### 1. 开发interface和mock api这个功能的初衷
 - 自动生成interface的意义是什么？
-- art的react版本中，对后端给予的接口类型做了严格校验，如果类型不符合，将会在开发的过程中就报错提示，增加代码严谨性。
+ art的react版本中，对后端给予的接口类型做了严格校验，如果类型不符合，将会在开发的过程中就报错提示，增加代码严谨性。
 
 
 - 自动生成mock api的意义是什么？
-- 之前：
-- 当前研发主流前后端解耦开发。但即便是解耦，我们还能发现开发流程存在接口文档滞后前端需要等待过长。接口开发过程中修改，前端要去手动修改接口数据格式之后再去业务代码进行修改。
-- 
-- 之后：
-- 可以通过art内部提供的art-tools指令，自动生成mock数据，减少前端录入mock数据的时间以及避免出错率。直接去业务代码进行修改或者在接口函数内做DTO数据格式化转换就可以了。
-- 当然，能提高这个开发效率的时候，对接口文档也有一些格式化的要求。详看下个小段。
+之前：
+ 当前研发主流前后端解耦开发。但即便是解耦，我们还能发现开发流程存在接口文档滞后前端需要等待过长。接口开发过程中修改，前端要去手动修改接口数据格式之后再去业务代码进行修改。
+
+之后：
+可以通过art内部提供的art-tools指令，自动生成mock数据，减少前端录入mock数据的时间以及避免出错率。直接去业务代码进行修改或者在接口函数内做DTO数据格式化转换就可以了。
+ 当然，能提高这个开发效率的时候，对接口文档也有一些格式化的要求。详看下个小段。
 
 ### 2.  生成interface和mock api之前需要什么
-- 以home模块为例，在根目录下访问./client/home/services，在这个目录下创建个新的文件夹叫api-docs, 里面放入api的接口文档，如下：
+以home模块为例，在根目录下访问./client/home/services，在这个目录下创建个新的文件夹叫api-docs, 里面放入api的接口文档，如下：
 ```
 .
 ├── README.md
@@ -394,6 +392,7 @@ module.exports = artConfig;
 ```
 
 这里再api-docs文件夹中存放了IIndexService.md文档，内容如下：
+
 ```
 ## 首页信息获取接口
 
@@ -431,10 +430,10 @@ module.exports = artConfig;
 重要：目前的接口文档的markdown需要严格按照这样的格式书写，才能自动生成interface和mock api。
 
 ### 3.  markdown文件规范太复杂怎么办
-- 上面的markdown要求很严格，因为解析markdown文档语法树以至于增加书写难度，我们正在开发markdown可视化编辑工具，等开发完毕后可以极大的降低书写难度。
+上面的markdown要求很严格，因为解析markdown文档语法树以至于增加书写难度，我们正在开发markdown可视化编辑工具，等开发完毕后可以极大的降低书写难度。
 
 ### 4. 如何自动生成interface和mock api
-- 命令行中输入art tools，可以看到目前支持的工具（目前仅有md to api），选择回车后如下:
+命令行中输入art tools，可以看到目前支持的工具（目前仅有md to api），选择回车后如下:
 ```
 $ art tools
 ? please choose one tool to execute (Use arrow keys)
@@ -591,7 +590,7 @@ export default class ViewIndex extends CoreComponentAll<any, any> {
 访问页面，点击页面按钮后，可以看到按钮上的文字从“welcome to art”变成“hello world”.
 
 ### 3. 联调阶段的接口设置
-- 启动home模块状态下，编辑domains设置接口源
+启动home模块状态下，编辑domains设置接口源
 ```
 // 打开文件路径 client/common/services/WebApiCommon.ts
 import WebApiH5 from 'art-lib-common/src/core-h5/WebApiH5';
@@ -639,6 +638,7 @@ export default class WebApiCommon extends WebApiH5 {
 上述流程操作，即可完成一个spa的模块开发。
 
 # 使用art构建微信小程序项目
+
 ## 一、art开发微信小程序的优点
 - 可以在编写代码时脱离官方ide
 - 可以方便快捷的管理第三方依赖包
